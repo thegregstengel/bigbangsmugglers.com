@@ -35,6 +35,7 @@ turns:
 play:
   android: https://play.google.com/store/apps/details?id=com.bbsgames.bigbangsmugglers
   web: https://play.bigbangsmugglers.com
+  selfhost: https://github.com/thegregstengel/bbs-ce
 
 community:
   discord: https://discord.gg/A52xxB2VT9
