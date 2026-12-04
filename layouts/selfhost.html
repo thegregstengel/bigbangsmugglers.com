@@ -1,0 +1,359 @@
+{{/* Self-hosted Community Edition landing page. Mirrors the homepage visual system and design tokens. */}}
+{{ define "main" }}
+{{- $d := site.Data.site -}}
+{{- $ce := $d.selfhost -}}
+
+<div data-pagefind-body data-pagefind-filter="section:Site" data-pagefind-meta="title:{{ .Title }}">
+
+<section class="ce-hero">
+  <div class="wrap ce-hero-grid">
+    <div class="ce-hero-copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span class="here">{{ .Title }}</span></nav>
+      <div class="tag-row">
+        <span class="chip chip-mint">Community Edition</span>
+        <span class="chip">Single container</span>
+        <span class="chip">amd64 + arm64</span>
+        <span class="chip">{{ $ce.license }}</span>
+      </div>
+      <h1>Host your own galaxy.</h1>
+      <p class="home-lede">Run a private Big Bang Smugglers server for friends, a Discord community, or your own homelab. One multi-arch container bundles the game server, 4-hour world worker, PostgreSQL 17, web client, sysop console, and offline documentation with zero cloud dependencies.</p>
+      <div class="home-cta">
+        <a class="btn btn-primary" href="#quick-start">Quick start</a>
+        <a class="btn btn-ghost" href="{{ $ce.repo }}" rel="noopener">GitHub repository</a>
+        <a class="btn btn-soft" href="{{ $ce.ghcr }}" rel="noopener">GHCR image</a>
+      </div>
+      <p class="home-fine mono">{{ $ce.image }}</p>
+    </div>
+    <div class="ce-hero-media">
+      <figure class="ce-frame">
+        <div class="ce-frame-bar">
+          <span class="ce-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mono">/admin/ · BBS Console</span>
+        </div>
+        <img src="/screens/ce-admin.webp" alt="Big Bang Smugglers Community Edition admin console showing maintenance controls, client version gate, and administrator roles" width="1440" height="900" loading="eager" />
+      </figure>
+      <div class="ce-glow" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="home-strip" aria-label="Technical specifications">
+  <div class="wrap">
+    <div class="ce-specs">
+      <div class="tile"><small>Architectures</small><b>amd64 + arm64</b><span>Linux, macOS, NAS, Raspberry Pi</span></div>
+      <div class="tile"><small>Memory footprint</small><b>512 MiB min</b><span>~335 MiB idle with embedded Postgres</span></div>
+      <div class="tile"><small>Dependencies</small><b>Zero cloud</b><span>Local accounts, built-in HTTPS, offline docs</span></div>
+      <div class="tile"><small>Source license</small><b>AGPL-3.0</b><span>Free to run, inspect, and contribute</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="whats-inside">
+  <div class="wrap">
+    <div class="home-head">
+      <h2>Everything in one container.</h2>
+      <p class="home-sub">No managed database to provision, no external auth provider to wire up, and no reverse proxy required unless you want one. Pull one image and mount <code>/data</code>.</p>
+    </div>
+    <div class="ce-grid-3">
+      <div class="card">
+        <span class="chip chip-mint">Gameplay</span>
+        <h3>Game server and real-time feed</h3>
+        <p>Fastify, tRPC, and WebSockets serving the complete Big Bang Smugglers trading, combat, planetary, corporation, and comms engine.</p>
+        <span class="card-foot mono">/ · /health · /ready</span>
+      </div>
+      <div class="card">
+        <span class="chip chip-gold">World clock</span>
+        <h3>Automated 4-hour world worker</h3>
+        <p>Runs every 4-hour universe tick automatically: turn resets, market restocks, planet production, garrison regrowth, and minefield decay.</p>
+        <span class="card-foot mono">Six UTC ticks a day</span>
+      </div>
+      <div class="card">
+        <span class="chip chip-sky">Database</span>
+        <h3>Embedded PostgreSQL 17</h3>
+        <p>Managed out of the box on <code>/data</code> with automatic schema migrations, or pass <code>DATABASE_URL</code> to connect your own Postgres 17 host.</p>
+        <span class="card-foot mono">Embedded or external Postgres</span>
+      </div>
+      <div class="card">
+        <span class="chip">Identity</span>
+        <h3>Built-in local accounts</h3>
+        <p>Username and password authentication with Argon2id hashing and Ed25519 session tokens. Choose open sign-ups, rotating invite codes, or closed doors.</p>
+        <span class="card-foot mono">No Firebase or OAuth needed</span>
+      </div>
+      <div class="card">
+        <span class="chip chip-mint">Ingress</span>
+        <h3>Web client and Caddy TLS</h3>
+        <p>Serves the full browser game client and admin console from one port, with automatic Let's Encrypt HTTPS or reverse-proxy mode.</p>
+        <span class="card-foot mono">Auto HTTPS or BBS_TLS=off</span>
+      </div>
+      <div class="card">
+        <span class="chip chip-violet">Operations</span>
+        <h3>Rolling backups and offline docs</h3>
+        <p>Scheduled <code>pg_dump</code> archives verified with <code>pg_restore --list</code>, plus the full Player Guide, Sysop Manual, and design reference at <code>/docs/</code>.</p>
+        <span class="card-foot mono">/data/backups · /docs/</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-alt" id="quick-start">
+  <div class="wrap">
+    <div class="home-head">
+      <h2>Up and running in three minutes.</h2>
+      <p class="home-sub">Start the container, copy the one-time setup code from the startup logs, and finish claiming your BBS in the browser.</p>
+    </div>
+    <div class="home-two home-two-wide ce-start-grid">
+      <div class="ce-code-stack">
+        <div class="ce-code-card">
+          <div class="ce-code-head">
+            <span class="rail-title">Option 1 · Docker Compose (recommended)</span>
+            <button type="button" class="ce-copy" data-copy-target="ce-compose">Copy</button>
+          </div>
+          <pre id="ce-compose"><code>services:
+  bbs:
+    image: {{ $ce.image }}
+    container_name: bbs
+    restart: unless-stopped
+    stop_grace_period: 120s
+    ports:
+      - "8080:8080"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - bbs-data:/data
+
+volumes:
+  bbs-data:</code></pre>
+        </div>
+        <div class="ce-code-card">
+          <div class="ce-code-head">
+            <span class="rail-title">Option 2 · Single docker run</span>
+            <button type="button" class="ce-copy" data-copy-target="ce-dockerrun">Copy</button>
+          </div>
+          <pre id="ce-dockerrun"><code>docker run -d \
+  --name bbs \
+  --restart unless-stopped \
+  --stop-timeout 120 \
+  -p 8080:8080 \
+  -v bbs-data:/data \
+  {{ $ce.image }}
+
+docker logs -f bbs</code></pre>
+        </div>
+      </div>
+      <div class="ce-steps-col">
+        <div class="rail-title">First-run setup</div>
+        <ol class="ce-steps">
+          <li>
+            <span class="ce-step-num mono">01</span>
+            <div>
+              <h3>Copy the one-time setup code</h3>
+              <p>Watch the startup logs for the <code>setup.code</code> event, or regenerate it anytime with <code>docker exec bbs bbs setup-code</code>. The code stops working as soon as an owner account exists.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ce-step-num mono">02</span>
+            <div>
+              <h3>Claim your BBS at <code>/admin/setup</code></h3>
+              <p>Open <code>http://localhost:8080/admin/setup</code> to create your owner account, name your BBS, set a message of the day, and choose <code>open</code>, <code>invite</code>, or <code>closed</code> sign-ups.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ce-step-num mono">03</span>
+            <div>
+              <h3>Create your first season</h3>
+              <p>Pick a galaxy size (<code>small</code>, <code>medium</code>, <code>large</code>, or a custom sector count), set PvP rules, and choose an optional season length. Players can sign in at <code>/</code> immediately.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="callout">
+          <i></i>
+          <div><b>Automating deploys?</b> Pass <code>BBS_SYSOP_LOGIN</code>, <code>BBS_SYSOP_PASSWORD_FILE</code>, <code>BBS_NAME</code>, and <code>BBS_FIRST_SEASON_NAME</code> for unattended first-boot setup. Keep <code>stop_grace_period: 120s</code> so WebSockets drain and Postgres checkpoints cleanly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="sysop-tools">
+  <div class="wrap">
+    <div class="home-head">
+      <h2>A real sysop desk at <code>/admin/</code>.</h2>
+      <p class="home-sub">Run your galaxy like a classic BBS sysop with modern guardrails. Every admin mutation is validated, versioned, and recorded in an immutable audit log.</p>
+    </div>
+    <div class="home-two ce-sysop-grid">
+      <div>
+        <div class="rail-title">Operator roles</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Capabilities</th></tr></thead>
+            <tbody>
+              <tr><td><b>Viewer</b></td><td>Read-only dashboards, rosters, economy ledgers, logs, and audit history.</td></tr>
+              <tr><td class="t-sky"><b>Moderator</b></td><td>Bans, chat silences, message hiding, feed pins, feedback replies, and admin mail.</td></tr>
+              <tr><td class="t-gold"><b>Admin</b></td><td>Site settings, invite codes, password resets, live config edits, seasons, events, and broadcasts.</td></tr>
+              <tr><td class="t-mint"><b>Owner</b></td><td>Full server control, operator role grants, and destructive world operations.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="home-cards">
+          <div class="card">
+            <h3>Live versioned game rules</h3>
+            <p>Edit galaxy and global economy knobs, turn pacing, and faction settings from the Config page with schema validation, change history, and instant hot-reload.</p>
+          </div>
+          <div class="card">
+            <h3>Seasons on your schedule</h3>
+            <p>Launch weekend sprints or 180-day marathons, preview progression rulesets before starting, adjust end dates, and run dry-run end checks before closing a galaxy.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ce-docs-col">
+        <figure class="ce-frame">
+          <div class="ce-frame-bar">
+            <span class="ce-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">/docs/ · Built-in offline documentation</span>
+          </div>
+          <img src="/screens/ce-docs.webp" alt="Built-in offline documentation served at /docs/ with Player guide, Sysop manual, Game design, and API reference" width="1440" height="900" loading="eager" />
+        </figure>
+        <div class="ce-docs-list">
+          <div class="rail-title">Shipped inside your container at <code>/docs/</code></div>
+          <div class="ledger">
+            <div><span><b>Player guide</b> · Rules, numbers, and combat mechanics</span><b>/docs/guide/</b></div>
+            <div><span><b>Sysop manual</b> · Install, TLS, backups, and upgrades</span><b>/docs/sysop/</b></div>
+            <div><span><b>Game design</b> · Plain-language system overviews</span><b>/docs/design/</b></div>
+            <div><span><b>API reference</b> · Endpoints and auth for custom clients</span><b>/docs/api/</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-alt" id="deployment">
+  <div class="wrap">
+    <div class="home-head">
+      <h2>Fits your homelab, NAS, or VPS.</h2>
+      <p class="home-sub">One container image adapts to LAN boxes, public single-VM hosts, TrueNAS SCALE, reverse proxies, and stateless Kubernetes or ECS clusters.</p>
+    </div>
+    <div class="home-grid-4">
+      <div class="card">
+        <span class="chip">Home lab</span>
+        <h3>LAN in 30 seconds</h3>
+        <p>Expose port <code>8080</code> and mount <code>/data</code>. Embedded PostgreSQL, local accounts, and offline docs work with no domain or internet dependency.</p>
+        <span class="card-foot mono">Port 8080 · /data</span>
+      </div>
+      <div class="card">
+        <span class="chip chip-mint">VPS</span>
+        <h3>Automatic HTTPS</h3>
+        <p>Set <code>BBS_DOMAIN</code> and <code>BBS_ACME_EMAIL</code>, map ports <code>80:8080</code> and <code>443:8443</code>, and Caddy handles Let's Encrypt certificates and renewals.</p>
+        <span class="card-foot mono">BBS_TLS=auto</span>
+      </div>
+      <div class="card">
+        <span class="chip chip-sky">NAS &amp; Proxy</span>
+        <h3>TrueNAS &amp; reverse proxies</h3>
+        <p>Set <code>PUID=568</code>, <code>PGID=568</code>, <code>BBS_TLS=off</code>, and <code>BBS_TRUSTED_PROXIES</code> behind Nginx Proxy Manager, Traefik, Caddy, or Cloudflare Tunnel.</p>
+        <span class="card-foot mono">TrueNAS SCALE ready</span>
+      </div>
+      <div class="card">
+        <span class="chip chip-gold">Cloud</span>
+        <h3>External Postgres 17</h3>
+        <p>Supply <code>DATABASE_URL</code> and an Ed25519 <code>AUTH_SIGNING_KEY</code> to disable embedded Postgres and run stateless with <code>--read-only</code>.</p>
+        <span class="card-foot mono">Stateless · non-root</span>
+      </div>
+    </div>
+
+    <div class="ce-backups">
+      <div>
+        <h3>Built-in verified backups and restores</h3>
+        <p class="home-sub">When running with embedded Postgres, <code>supercronic</code> writes custom-format <code>pg_dump</code> archives and verifies every file with <code>pg_restore --list</code> before moving it into place. Trigger manual dumps with <code>docker exec bbs bbs backup manual</code> or restore safely with <code>bbs restore --confirm</code>.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Schedule (UTC)</th><th>Default retention</th></tr></thead>
+          <tbody>
+            <tr><td><b>Hourly</b></td><td><code>17 * * * *</code></td><td>48 archives</td></tr>
+            <tr><td><b>Daily</b></td><td><code>30 2 * * *</code></td><td>14 archives</td></tr>
+            <tr><td><b>Pre-upgrade</b></td><td>Before schema migrations</td><td>3 archives</td></tr>
+            <tr><td><b>Manual</b></td><td>On demand via <code>bbs backup</code></td><td>Kept until deleted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="compare">
+  <div class="wrap">
+    <div class="home-head">
+      <h2>Official galaxy or your own rules.</h2>
+      <p class="home-sub">Both editions run the same space trading, combat, and planetary engine. Jump into the official season right away, or host a galaxy tuned for your own group.</p>
+    </div>
+    <div class="table-wrap ce-compare">
+      <table>
+        <thead>
+          <tr><th></th><th>Official hosted game</th><th>Community Edition (self-hosted)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Setup</b></td>
+            <td>Zero setup. Sign in and fly in seconds.</td>
+            <td>One Docker container on your own hardware or VPS.</td>
+          </tr>
+          <tr>
+            <td><b>Clients</b></td>
+            <td>Browser (<a href="{{ $d.play.web }}">play.bigbangsmugglers.com</a>) and <a href="{{ $d.play.android }}">Android on Google Play</a>.</td>
+            <td>Built-in web client served directly from your container on desktop and mobile browsers.</td>
+          </tr>
+          <tr>
+            <td><b>Accounts &amp; access</b></td>
+            <td>One official account across phone and web in the public galaxy.</td>
+            <td>Built-in local accounts with open registration, rotating invite codes, or closed doors.</td>
+          </tr>
+          <tr>
+            <td><b>Galaxy rules</b></td>
+            <td>Curated seasonal galaxies (such as AstraPrime) with official leaderboards.</td>
+            <td>Your own galaxy size, PvP rules, economy tuning, events, broadcasts, and season schedule.</td>
+          </tr>
+          <tr>
+            <td><b>License &amp; cost</b></td>
+            <td>Free to play.</td>
+            <td>Free and open source under <a href="{{ $ce.license_url }}" rel="noopener">{{ $ce.license }}</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="home-final">
+  <div class="wrap home-final-row">
+    <div>
+      <h2>Ready to open your doors?</h2>
+      <p class="home-sub">Grab the compose file on GitHub, read the Sysop Manual, or join Discord to swap configs with other sysops.</p>
+    </div>
+    <div class="home-cta">
+      <a class="btn btn-primary" href="{{ $ce.repo }}" rel="noopener">Get started on GitHub</a>
+      <a class="btn btn-ghost" href="{{ $ce.sysop_docs }}" rel="noopener">Read the Sysop Manual</a>
+      <a class="btn btn-soft" href="{{ $d.community.discord }}" rel="noopener">Join the Discord</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.innerText.trim()).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-copied'); }, 1800);
+      });
+    });
+  });
+})();
+</script>
+{{ end }}

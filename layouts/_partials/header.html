@@ -12,6 +12,7 @@
       <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>Home</a>
       <a href="/guide/" {{ if eq $section "guide" }}aria-current="page"{{ end }}>Guide</a>
       <a href="/releases/" {{ if eq $section "releases" }}aria-current="page"{{ end }}>Releases</a>
+      <a href="/self-host/" {{ if eq .RelPermalink "/self-host/" }}aria-current="page"{{ end }}>Self-Host</a>
       <a href="{{ site.Data.site.community.discord }}" rel="noopener">Discord</a>
     </nav>
     <div class="hud">

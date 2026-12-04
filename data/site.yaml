@@ -35,9 +35,21 @@ turns:
 play:
   android: https://play.google.com/store/apps/details?id=com.bbsgames.bigbangsmugglers
   web: https://play.bigbangsmugglers.com
-  selfhost: https://github.com/thegregstengel/bbs-ce
+  selfhost: /self-host/
+
+selfhost:
+  page: /self-host/
+  repo: https://github.com/thegregstengel/bbs-ce
+  ghcr: https://github.com/thegregstengel/bbs-ce/pkgs/container/bbs-ce
+  image: ghcr.io/thegregstengel/bbs-ce:latest
+  release: https://github.com/thegregstengel/bbs-ce/releases/latest
+  license: GNU AGPL-3.0
+  license_url: https://github.com/thegregstengel/bbs-ce/blob/main/LICENSE
+  compose_url: https://github.com/thegregstengel/bbs-ce/blob/main/deploy/selfhost/compose.yaml
+  sysop_docs: https://github.com/thegregstengel/bbs-ce/tree/main/docs/selfhost/sysop
 
 community:
   discord: https://discord.gg/A52xxB2VT9
   reddit: https://www.reddit.com/r/bigbangsmugglers/
+  github: https://github.com/thegregstengel/bbs-ce
   feedback: feedback@bigbangsmugglers.com
