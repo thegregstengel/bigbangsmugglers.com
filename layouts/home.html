@@ -201,6 +201,45 @@
   </div>
 </section>
 
+<section class="home-section home-alt" id="community-edition">
+  <div class="wrap home-two home-two-wide ce-home-grid">
+    <div class="ce-home-copy">
+      <div class="tag-row">
+        <span class="chip chip-mint">New · Community Edition</span><span class="chip">Self-hosted</span><span class="chip">{{ $d.selfhost.license }}</span>
+      </div>
+      <h2>Host your own galaxy.</h2>
+      <p class="home-sub">Run a private Big Bang Smugglers server for friends, your Discord community, or your homelab. One multi-arch container bundles the game server, 4-hour world worker, PostgreSQL 17, web client, sysop console, and offline docs with zero cloud dependencies.</p>
+      <div class="tiles ce-home-tiles">
+        <div class="tile"><small>Container</small><b>1 image</b><span>amd64 &amp; arm64</span></div>
+        <div class="tile"><small>Footprint</small><b>512 MiB</b><span>~335 MiB idle RAM</span></div>
+        <div class="tile"><small>Control</small><b>/admin/</b><span>Full sysop desk</span></div>
+      </div>
+      <div class="home-cta">
+        <a class="btn btn-primary" href="{{ $d.selfhost.page }}">Explore Community Edition →</a>
+        <a class="btn btn-ghost" href="{{ $d.selfhost.repo }}" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+    <div class="ce-terminal">
+      <div class="ce-terminal-bar">
+        <span class="ce-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mono">Quick start · Docker</span>
+      </div>
+      <pre><code>docker run -d \
+  --name bbs \
+  --restart unless-stopped \
+  --stop-timeout 120 \
+  -p 8080:8080 \
+  -v bbs-data:/data \
+  {{ $d.selfhost.image }}</code></pre>
+      <div class="ce-terminal-foot">
+        <span class="mono"><code>/</code> Web client</span>
+        <span class="mono"><code>/admin/</code> Sysop console</span>
+        <span class="mono"><code>/docs/</code> Offline docs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="home-section">
   <div class="wrap home-two">
     <div>
