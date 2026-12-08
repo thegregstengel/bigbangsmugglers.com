@@ -47,6 +47,9 @@ selfhost:
   license_url: https://github.com/thegregstengel/bbs-ce/blob/main/LICENSE
   compose_url: https://github.com/thegregstengel/bbs-ce/blob/main/deploy/selfhost/compose.yaml
   sysop_docs: https://github.com/thegregstengel/bbs-ce/tree/main/docs/selfhost/sysop
+  truenas_catalog: https://apps.truenas.com/catalog/big-bang-smugglers_community/
+  truenas_train: community
+  truenas_port: 30652
 
 community:
   discord: https://discord.gg/A52xxB2VT9
