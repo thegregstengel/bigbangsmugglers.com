@@ -11,16 +11,17 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span class="here">{{ .Title }}</span></nav>
       <div class="tag-row">
         <span class="chip chip-mint">Community Edition</span>
-        <span class="chip">Single container</span>
+        <span class="chip chip-sky">TrueNAS Apps</span>
         <span class="chip">amd64 + arm64</span>
         <span class="chip">{{ $ce.license }}</span>
       </div>
       <h1>Host your own galaxy.</h1>
-      <p class="home-lede">Run a private Big Bang Smugglers server for friends, a Discord community, or your own homelab. One multi-arch container bundles the game server, 4-hour world worker, PostgreSQL 17, web client, sysop console, and offline documentation with zero cloud dependencies.</p>
+      <p class="home-lede">Run a private Big Bang Smugglers server for friends, a Discord community, or your own homelab. Install in one click from the official TrueNAS Apps catalog, or run a single multi-arch Docker container bundling the game server, 4-hour world worker, PostgreSQL, web client, sysop console, and offline docs with zero cloud dependencies.</p>
       <div class="home-cta">
-        <a class="btn btn-primary" href="#quick-start">Quick start</a>
-        <a class="btn btn-ghost" href="{{ $ce.repo }}" rel="noopener">GitHub repository</a>
-        <a class="btn btn-soft" href="{{ $ce.ghcr }}" rel="noopener">GHCR image</a>
+        <a class="btn btn-primary" href="#truenas">TrueNAS SCALE</a>
+        <a class="btn btn-ghost" href="#quick-start">Docker quick start</a>
+        <a class="btn btn-soft" href="{{ $ce.repo }}" rel="noopener">GitHub</a>
+        <a class="btn btn-soft" href="{{ $ce.ghcr }}" rel="noopener">GHCR</a>
       </div>
       <p class="home-fine mono">{{ $ce.image }}</p>
     </div>
@@ -40,10 +41,10 @@
 <section class="home-strip" aria-label="Technical specifications">
   <div class="wrap">
     <div class="ce-specs">
+      <div class="tile"><small>Official catalog</small><b>TrueNAS Apps</b><span>Community train · port {{ $ce.truenas_port }}</span></div>
       <div class="tile"><small>Architectures</small><b>amd64 + arm64</b><span>Linux, macOS, NAS, Raspberry Pi</span></div>
       <div class="tile"><small>Memory footprint</small><b>512 MiB min</b><span>~335 MiB idle with embedded Postgres</span></div>
-      <div class="tile"><small>Dependencies</small><b>Zero cloud</b><span>Local accounts, built-in HTTPS, offline docs</span></div>
-      <div class="tile"><small>Source license</small><b>AGPL-3.0</b><span>Free to run, inspect, and contribute</span></div>
+      <div class="tile"><small>Source license</small><b>AGPL-3.0</b><span>Zero cloud dependencies · free to run</span></div>
     </div>
   </div>
 </section>
@@ -52,7 +53,7 @@
   <div class="wrap">
     <div class="home-head">
       <h2>Everything in one container.</h2>
-      <p class="home-sub">No managed database to provision, no external auth provider to wire up, and no reverse proxy required unless you want one. Pull one image and mount <code>/data</code>.</p>
+      <p class="home-sub">No managed database to provision, no external auth provider to wire up, and no reverse proxy required unless you want one. Pull one image and mount <code>/data</code>, or install the official TrueNAS app.</p>
     </div>
     <div class="ce-grid-3">
       <div class="card">
@@ -69,9 +70,9 @@
       </div>
       <div class="card">
         <span class="chip chip-sky">Database</span>
-        <h3>Embedded PostgreSQL 17</h3>
-        <p>Managed out of the box on <code>/data</code> with automatic schema migrations, or pass <code>DATABASE_URL</code> to connect your own Postgres 17 host.</p>
-        <span class="card-foot mono">Embedded or external Postgres</span>
+        <h3>Embedded or external Postgres</h3>
+        <p>Runs embedded PostgreSQL 17 on <code>/data</code> with automatic schema migrations, or connects via <code>DATABASE_URL</code> to external PostgreSQL 17 or 18 (used by TrueNAS Apps).</p>
+        <span class="card-foot mono">PostgreSQL 17 &amp; 18</span>
       </div>
       <div class="card">
         <span class="chip">Identity</span>
@@ -95,11 +96,83 @@
   </div>
 </section>
 
-<section class="home-section home-alt" id="quick-start">
+<section class="home-section home-alt" id="truenas">
   <div class="wrap">
     <div class="home-head">
-      <h2>Up and running in three minutes.</h2>
-      <p class="home-sub">Start the container, copy the one-time setup code from the startup logs, and finish claiming your BBS in the browser.</p>
+      <div class="tag-row ce-head-tags">
+        <span class="chip chip-sky">Official TrueNAS Apps Catalog</span>
+        <span class="chip">Community train</span>
+        <span class="chip chip-mint">Non-root · 0 capabilities</span>
+      </div>
+      <h2>One-click install on TrueNAS SCALE.</h2>
+      <p class="home-sub">Big Bang Smugglers is published in the official <a href="{{ $ce.truenas_catalog }}" rel="noopener">TrueNAS Apps catalog</a> under the <code>{{ $ce.truenas_train }}</code> train. Install it straight from <b>Discover Apps</b> with a managed PostgreSQL 18 database, automatic updates, and zero custom YAML.</p>
+    </div>
+    <div class="home-two home-two-wide ce-truenas-grid">
+      <div class="ce-steps-col">
+        <div class="rail-title">Install from the TrueNAS UI</div>
+        <ol class="ce-steps">
+          <li>
+            <span class="ce-step-num mono">01</span>
+            <div>
+              <h3>Find Big Bang Smugglers in Discover Apps</h3>
+              <p>Open <b>Apps</b> &rarr; <b>Discover Apps</b>, click <b>Refresh Catalog</b> if needed, and search for <b>Big Bang Smugglers</b> in the <code>{{ $ce.truenas_train }}</code> train (Games category).</p>
+            </div>
+          </li>
+          <li>
+            <span class="ce-step-num mono">02</span>
+            <div>
+              <h3>Set a database password and click Install</h3>
+              <p>Enter a strong <b>Database Password</b> (the only required field). Keep default port <code>{{ $ce.truenas_port }}</code> and <code>ixVolume</code> storage, or pick your own port, Host Path mounts, and reverse-proxy settings.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ce-step-num mono">03</span>
+            <div>
+              <h3>Copy the one-time setup code</h3>
+              <p>Once the app is Running, open <b>Workloads</b> &rarr; <b>Logs</b> on the <code>bbs</code> container and copy the <code>setup.code</code> event, or open the container shell and run <code>bbs setup-code</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ce-step-num mono">04</span>
+            <div>
+              <h3>Claim ownership and launch your galaxy</h3>
+              <p>Use the <b>Admin Console</b> portal on the app card to open <code>/admin/setup</code>, create your owner account, and launch your first season. Players join right from the <b>Web UI</b> portal (<code>/</code>).</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="ce-truenas-side">
+        <div class="rail-title">TrueNAS package details</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Setting</th><th>Default &amp; behavior</th></tr></thead>
+            <tbody>
+              <tr><td><b>Catalog train</b></td><td>Official <code>{{ $ce.truenas_train }}</code> train with automated SemVer updates from GHCR.</td></tr>
+              <tr><td><b>WebUI port</b></td><td>Default <code>{{ $ce.truenas_port }}</code> (configurable; container binds directly to your chosen port).</td></tr>
+              <tr><td><b>Database</b></td><td>Managed <b>PostgreSQL 18</b> sidecar on an isolated internal network (<code>bbs-net</code>) with automatic upgrades via <code>postgres-upgrade</code>.</td></tr>
+              <tr><td><b>Security</b></td><td>Runs non-root (<code>568:568</code> <code>apps</code> by default, configurable via <code>run_as</code>), <code>cap_drop: ALL</code>, <code>no-new-privileges</code>, zero added capabilities, and zero host mounts.</td></tr>
+              <tr><td><b>Storage</b></td><td>Persistent <code>data</code> volume at <code>/data</code> (signing keys, runtime state, verified <code>pg_dump</code> backups) and <code>postgres_data</code> at <code>/var/lib/postgresql</code> (with optional <code>auto_permissions</code> for Host Paths).</td></tr>
+              <tr><td><b>Portals</b></td><td>Three built-in app portals: <b>Web UI</b> (<code>/</code>), <b>Admin Console</b> (<code>/admin/</code>), and <b>Sysop Manual</b> (<code>/docs/</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <i></i>
+          <div><b>Putting TrueNAS behind a reverse proxy?</b> The app sets <code>BBS_TLS=off</code> automatically. Enter your hostname in <b>Public Domain</b> (for example, <code>bbs.example.com</code>) and add your proxy CIDRs to the <b>Trusted Proxies</b> list (for example, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>), then forward HTTP and WebSockets from Nginx Proxy Manager, Traefik, Caddy, or Cloudflare Tunnel to port <code>{{ $ce.truenas_port }}</code>.</div>
+        </div>
+        <div class="home-cta">
+          <a class="btn btn-primary" href="{{ $ce.truenas_catalog }}" rel="noopener">View in TrueNAS Apps Catalog &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="quick-start">
+  <div class="wrap">
+    <div class="home-head">
+      <h2>Up and running with Docker in three minutes.</h2>
+      <p class="home-sub">Running on a Linux server, homelab host, Raspberry Pi, or VPS instead of TrueNAS? Start the container, copy the one-time setup code from the startup logs, and finish claiming your BBS in the browser.</p>
     </div>
     <div class="home-two home-two-wide ce-start-grid">
       <div class="ce-code-stack">
@@ -175,7 +248,7 @@ docker logs -f bbs</code></pre>
   </div>
 </section>
 
-<section class="home-section" id="sysop-tools">
+<section class="home-section home-alt" id="sysop-tools">
   <div class="wrap">
     <div class="home-head">
       <h2>A real sysop desk at <code>/admin/</code>.</h2>
@@ -228,17 +301,23 @@ docker logs -f bbs</code></pre>
   </div>
 </section>
 
-<section class="home-section home-alt" id="deployment">
+<section class="home-section" id="deployment">
   <div class="wrap">
     <div class="home-head">
       <h2>Fits your homelab, NAS, or VPS.</h2>
-      <p class="home-sub">One container image adapts to LAN boxes, public single-VM hosts, TrueNAS SCALE, reverse proxies, and stateless Kubernetes or ECS clusters.</p>
+      <p class="home-sub">One container image adapts to TrueNAS SCALE, LAN boxes, public single-VM hosts, reverse proxies, and stateless Kubernetes or ECS clusters.</p>
     </div>
     <div class="home-grid-4">
       <div class="card">
+        <span class="chip chip-sky">TrueNAS Apps</span>
+        <h3>Official TrueNAS catalog</h3>
+        <p>Install from the official <code>{{ $ce.truenas_train }}</code> train with managed PostgreSQL 18, non-root <code>568:568</code> isolation, and built-in portals. <a href="#truenas">Setup guide &rarr;</a></p>
+        <span class="card-foot mono">Port {{ $ce.truenas_port }} · PG 18</span>
+      </div>
+      <div class="card">
         <span class="chip">Home lab</span>
         <h3>LAN in 30 seconds</h3>
-        <p>Expose port <code>8080</code> and mount <code>/data</code>. Embedded PostgreSQL, local accounts, and offline docs work with no domain or internet dependency.</p>
+        <p>Expose port <code>8080</code> and mount <code>/data</code>. Embedded PostgreSQL 17, local accounts, and offline docs work with no domain or internet dependency.</p>
         <span class="card-foot mono">Port 8080 · /data</span>
       </div>
       <div class="card">
@@ -248,14 +327,8 @@ docker logs -f bbs</code></pre>
         <span class="card-foot mono">BBS_TLS=auto</span>
       </div>
       <div class="card">
-        <span class="chip chip-sky">NAS &amp; Proxy</span>
-        <h3>TrueNAS &amp; reverse proxies</h3>
-        <p>Set <code>PUID=568</code>, <code>PGID=568</code>, <code>BBS_TLS=off</code>, and <code>BBS_TRUSTED_PROXIES</code> behind Nginx Proxy Manager, Traefik, Caddy, or Cloudflare Tunnel.</p>
-        <span class="card-foot mono">TrueNAS SCALE ready</span>
-      </div>
-      <div class="card">
         <span class="chip chip-gold">Cloud</span>
-        <h3>External Postgres 17</h3>
+        <h3>External Postgres 17 or 18</h3>
         <p>Supply <code>DATABASE_URL</code> and an Ed25519 <code>AUTH_SIGNING_KEY</code> to disable embedded Postgres and run stateless with <code>--read-only</code>.</p>
         <span class="card-foot mono">Stateless · non-root</span>
       </div>
@@ -264,7 +337,7 @@ docker logs -f bbs</code></pre>
     <div class="ce-backups">
       <div>
         <h3>Built-in verified backups and restores</h3>
-        <p class="home-sub">When running with embedded Postgres, <code>supercronic</code> writes custom-format <code>pg_dump</code> archives and verifies every file with <code>pg_restore --list</code> before moving it into place. Trigger manual dumps with <code>docker exec bbs bbs backup manual</code> or restore safely with <code>bbs restore --confirm</code>.</p>
+        <p class="home-sub">Whenever <code>/data</code> is writable (including embedded PostgreSQL 17 and the official TrueNAS PostgreSQL 18 package), <code>supercronic</code> writes custom-format <code>pg_dump</code> archives and verifies every file with <code>pg_restore --list</code> before moving it into place. Trigger manual dumps with <code>bbs backup manual</code> or restore safely with <code>bbs restore --confirm</code>.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -281,7 +354,7 @@ docker logs -f bbs</code></pre>
   </div>
 </section>
 
-<section class="home-section" id="compare">
+<section class="home-section home-alt" id="compare">
   <div class="wrap">
     <div class="home-head">
       <h2>Official galaxy or your own rules.</h2>
@@ -296,7 +369,7 @@ docker logs -f bbs</code></pre>
           <tr>
             <td><b>Setup</b></td>
             <td>Zero setup. Sign in and fly in seconds.</td>
-            <td>One Docker container on your own hardware or VPS.</td>
+            <td>One-click TrueNAS Apps install or a single Docker container on your own hardware or VPS.</td>
           </tr>
           <tr>
             <td><b>Clients</b></td>
@@ -330,11 +403,12 @@ docker logs -f bbs</code></pre>
   <div class="wrap home-final-row">
     <div>
       <h2>Ready to open your doors?</h2>
-      <p class="home-sub">Grab the compose file on GitHub, read the Sysop Manual, or join Discord to swap configs with other sysops.</p>
+      <p class="home-sub">Install from the official TrueNAS Apps catalog, grab the Docker Compose file on GitHub, read the Sysop Manual, or join Discord to swap configs with other sysops.</p>
     </div>
     <div class="home-cta">
-      <a class="btn btn-primary" href="{{ $ce.repo }}" rel="noopener">Get started on GitHub</a>
-      <a class="btn btn-ghost" href="{{ $ce.sysop_docs }}" rel="noopener">Read the Sysop Manual</a>
+      <a class="btn btn-primary" href="{{ $ce.truenas_catalog }}" rel="noopener">TrueNAS Apps Catalog</a>
+      <a class="btn btn-ghost" href="{{ $ce.repo }}" rel="noopener">Get started on GitHub</a>
+      <a class="btn btn-soft" href="{{ $ce.sysop_docs }}" rel="noopener">Read the Sysop Manual</a>
       <a class="btn btn-soft" href="{{ $d.community.discord }}" rel="noopener">Join the Discord</a>
     </div>
   </div>
